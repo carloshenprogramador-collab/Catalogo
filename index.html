@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{{ loja.nome }} | Catálogo Digital de Sofás</title>
+    <meta name="description" content="{{ loja.slogan }}">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Ícones (Font Awesome apenas para os ícones de WhatsApp / busca) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+    <!-- ===================== CABEÇALHO / HERO ===================== -->
+    <header class="hero">
+        <div class="hero__overlay"></div>
+        <img
+            class="hero__bg"
+            src="{{ url_for('static', filename='img/' + loja.banner) }}"
+            alt="Sofá em destaque na loja {{ loja.nome }}"
+            onerror="this.style.display='none'"
+        >
+
+        <nav class="navbar">
+            <span class="navbar__logo">{{ loja.nome }}</span>
+            <a
+                class="navbar__insta"
+                href="{{ loja.instagram }}"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram da loja"
+            >
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </nav>
+
+        <div class="hero__content">
+            <p class="hero__eyebrow">Catálogo Digital</p>
+            <h1 class="hero__title">{{ loja.nome }}</h1>
+            <p class="hero__slogan">{{ loja.slogan }}</p>
+            <a href="#catalogo" class="btn btn--primary hero__cta">
+                Ver Catálogo <i class="fa-solid fa-arrow-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- ===================== BARRA DE PESQUISA ===================== -->
+    <section class="search-section" id="catalogo">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-box__icon"></i>
+            <input
+                type="text"
+                id="pesquisa"
+                class="search-box__input"
+                placeholder="Buscar um sofá pelo nome..."
+                autocomplete="off"
+            >
+        </div>
+    </section>
+
+    <!-- ===================== GRID DE PRODUTOS ===================== -->
+    <main class="catalogo" id="grid-produtos">
+        {% for produto in produtos %}
+            {% set mensagem = "Olá! Tenho interesse no produto " + produto.nome %}
+            <article class="card" data-nome="{{ produto.nome | lower }}">
+                <div class="card__image-wrapper">
+                    <img
+                        class="card__image"
+                        src="{{ url_for('static', filename='img/' + produto.imagem) }}"
+                        alt="{{ produto.nome }}"
+                        loading="lazy"
+                        onerror="this.src='{{ url_for('static', filename='img/placeholder.jpg') }}'"
+                    >
+                    <span class="card__badge">{{ produto.preco }}</span>
+                </div>
+
+                <div class="card__body">
+                    <h2 class="card__title">{{ produto.nome }}</h2>
+                    <p class="card__descricao">{{ produto.descricao }}</p>
+
+                    <div class="card__footer">
+                        <span class="card__preco">{{ produto.preco }}</span>
+                        <a
+                            class="btn btn--whatsapp"
+                            href="https://wa.me/{{ whatsapp_numero }}?text={{ mensagem | urlencode }}"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </article>
+        {% else %}
+            <p class="catalogo__vazio">Nenhum produto cadastrado no momento. Volte em breve!</p>
+        {% endfor %}
+    </main>
+
+    <p class="sem-resultado" id="sem-resultado" hidden>
+        Nenhum sofá encontrado com esse nome. Tente outra busca.
+    </p>
+
+    <!-- ===================== RODAPÉ ===================== -->
+    <footer class="footer">
+        <p class="footer__loja">{{ loja.nome }}</p>
+        <p class="footer__endereco">{{ loja.endereco }}</p>
+        <p class="footer__copy">&copy; <span id="ano"></span> {{ loja.nome }}. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- ===================== BOTÃO FLUTUANTE WHATSAPP ===================== -->
+    <a
+        class="fab-whatsapp"
+        href="https://wa.me/{{ whatsapp_numero }}?text={{ ('Olá! Vim pelo catálogo digital e gostaria de mais informações.') | urlencode }}"
+        target="_blank"
+        rel="noopener"
+        aria-label="Falar no WhatsApp"
+    >
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
